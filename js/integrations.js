@@ -20,15 +20,26 @@ export function initIntegrations() {
 
 function generateOverlayLink() {
     const gameId = elements.select.value;
-    if(!gameId) return;
+    if (!gameId) return;
+    
     const game = gamesData.find(g => g.id === gameId);
+    
+    // Собираем все параметры для ссылки
     const params = new URLSearchParams({
-        icon: game.icon, gameName: game.name, diff: currentDifficulty,
-        w: elements.weapon.textContent, r: elements.restriction.textContent, g: elements.goal.textContent,
-        color: customBorderColor, nick: customNick
+        icon: game.icon,
+        gameName: game.name,
+        diff: currentDifficulty,
+        w: elements.weapon.textContent,
+        r: elements.restriction.textContent,
+        g: elements.goal.textContent,
+        color: customBorderColor,
+        nick: customNick
     });
-    // Используем объект params, который уже создан выше
+    
+    // Формируем правильную ссылку для GitHub Pages
     const obsUrl = `https://user202026.github.io/challenge-gen/overlay.html?${params.toString()}`;
+    
+    // Копируем ссылку в буфер обмена
     navigator.clipboard.writeText(obsUrl).then(() => showToast('OBS ссылка скопирована!'));
 }
 
