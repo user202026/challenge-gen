@@ -29,7 +29,7 @@ async function loadGameData(lang) {
 
     // 3. Сами игры
     const gamePromises = gameFiles.map(file => 
-      fetch(`/data/games/${file}`).then(res => {
+      fetch(`data/games/${file}`).then(res => {
         if (!res.ok) throw new Error(`Нет игры /data/games/${file}`);
         return res.json();
       })
