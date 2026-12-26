@@ -27,9 +27,9 @@ function generateOverlayLink() {
         w: elements.weapon.textContent, r: elements.restriction.textContent, g: elements.goal.textContent,
         color: customBorderColor, nick: customNick
     });
-    // Вместо сложной логики просто пропиши полный путь:
+    // Используем объект params, который уже создан выше
     const obsUrl = `https://user202026.github.io/challenge-gen/overlay.html?${params.toString()}`;
-    navigator.clipboard.writeText(url).then(() => showToast('OBS ссылка скопирована!'));
+    navigator.clipboard.writeText(obsUrl).then(() => showToast('OBS ссылка скопирована!'));
 }
 
 function openDiscordModal() {
