@@ -21,10 +21,10 @@ export function initIntegrations() {
 function generateOverlayLink() {
     const gameId = elements.select.value;
     if (!gameId) return;
-    
+
     const game = gamesData.find(g => g.id === gameId);
     
-    // Собираем все параметры для ссылки
+    // Собираем параметры
     const params = new URLSearchParams({
         icon: game.icon,
         gameName: game.name,
@@ -35,12 +35,14 @@ function generateOverlayLink() {
         color: customBorderColor,
         nick: customNick
     });
+
+    // Жесткий путь для GitHub Pages
+    const finalUrl = `https://user202026.github.io/challenge-gen/overlay.html?${params.toString()}`;
     
-    // Формируем правильную ссылку для GitHub Pages
-    const obsUrl = `https://user202026.github.io/challenge-gen/overlay.html?${params.toString()}`;
-    
-    // Копируем ссылку в буфер обмена
-    navigator.clipboard.writeText(obsUrl).then(() => showToast('OBS ссылка скопирована!'));
+    // Копируем и показываем уведомление
+    navigator.clipboard.writeText(finalUrl).then(() => {
+        showToast('OBS ссылка скопирована!');
+    });
 }
 
 function openDiscordModal() {
