@@ -1,0 +1,21 @@
+{
+  "id": "league-of-legends",
+  "icon": "⚔️",
+  "categories": {
+    "weapon": {
+      "easy": ["w_lol_adc", "w_lol_mid", "w_lol_jungle"],
+      "medium": ["w_lol_support_only", "w_lol_top_only", "w_lol_no_items"],
+      "hard": ["w_lol_fists_only", "w_lol_one_item", "w_lol_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_lol_no_abilities", "r_lol_no_summoner_spells", "r_lol_no_healing"],
+      "medium": ["r_lol_solo_queue", "r_lol_no_ping", "r_lol_one_life"],
+      "hard": ["r_lol_no_movement", "r_lol_blindfolded", "r_lol_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_lol_win_game", "g_lol_get_penta", "g_lol_destroy_nexus"],
+      "medium": ["g_lol_rank_up", "g_lol_20_kills", "g_lol_damage_50k"],
+      "hard": ["g_lol_speedrank_challenger", "g_lol_no_deaths_run", "g_lol_pacifist_summoners_rift"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "dark-souls-3",
+  "icon": "🛡️",
+  "categories": {
+    "weapon": {
+      "easy": ["w_ds3_lothric_sword", "w_ds3_greatsword", "w_ds3_bow_only"],
+      "medium": ["w_ds3_dagger_only", "w_ds3_fists_only", "w_ds3_no_weapons"],
+      "hard": ["w_ds3_torch_only", "w_ds3_broken_straight_sword", "w_ds3_one_hit"]
+    },
+    "restriction": {
+      "easy": ["w_ds3_no_estus", "r_ds3_no_shield", "r_ds3_no_armor"],
+      "medium": ["r_ds3_sl1", "r_ds3_no_leveling", "r_ds3_no_fast_travel"],
+      "hard": ["r_ds3_no_movement", "r_ds3_blindfolded", "r_ds3_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_ds3_defeat_iudex", "g_ds3_reach_anor_londo", "g_ds3_get_ring"],
+      "medium": ["g_ds3_all_bosses", "g_ds3_platinum_trophy", "g_ds3_no_death_run"],
+      "hard": ["g_ds3_speedrun_gwyn", "g_ds3_no_hit_bosses", "g_ds3_pacifist_run"]
+    }
+  }
+}

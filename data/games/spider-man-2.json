@@ -1,0 +1,21 @@
+{
+  "id": "spider-man-2",
+  "icon": "🕷️",
+  "categories": {
+    "weapon": {
+      "easy": ["w_sm_web_shooters", "w_sm_symbiote", "w_sm_gadgets"],
+      "medium": ["w_sm_melee_only", "w_sm_no_symbiote", "w_sm_environmental"],
+      "hard": ["w_sm_fists_only", "w_sm_no_webs", "w_sm_one_hit_kill"]
+    },
+    "restriction": {
+      "easy": ["r_sm_no_swinging", "r_sm_no_stealth", "r_sm_no_suits"],
+      "medium": ["r_sm_no_fast_travel", "r_sm_heroic_difficulty", "r_sm_no_upgrades"],
+      "hard": ["r_sm_no_movement_skills", "r_sm_blindfolded", "r_sm_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_sm_save_city", "g_sm_defeat_kraven", "g_sm_collect_backpacks"],
+      "medium": ["g_sm_100_percent", "g_sm_all_bases", "g_sm_platinum_trophy"],
+      "hard": ["g_sm_speedrun_story", "g_sm_no_deaths_run", "g_sm_pacifist_nyc"]
+    }
+  }
+}

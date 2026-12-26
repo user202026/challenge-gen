@@ -1,0 +1,21 @@
+{
+  "id": "last-of-us-part-1",
+  "icon": "🍄",
+  "categories": {
+    "weapon": {
+      "easy": ["w_tlou_hunting_rifle", "w_tlou_shotgun", "w_tlou_molotovs"],
+      "medium": ["w_tlou_melee_only", "w_tlou_no_guns", "w_tlou_brick_only"],
+      "hard": ["w_tlou_fists_only", "w_tlou_one_bullet", "w_tlou_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_tlou_no_listening_mode", "r_tlou_no_crafting", "r_tlou_no_supplements"],
+      "medium": ["r_tlou_ground_plus", "r_tlou_stealth_only", "r_tlou_no_healing"],
+      "hard": ["r_tlou_no_running", "r_tlou_blindfolded", "r_tlou_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_tlou_reach_salt_lake", "g_tlou_defeat_bloater", "g_tlou_collect_firefly_pendants"],
+      "medium": ["g_tlou_100_percent", "g_tlou_all_comics", "g_tlou_platinum_trophy"],
+      "hard": ["g_tlou_speedrun_story", "g_tlou_no_deaths_run", "g_tlou_pacifist_boston"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "doom-eternal",
+  "icon": "🔥",
+  "categories": {
+    "weapon": {
+      "easy": ["w_de_shotgun_only", "w_de_plasma_rifle", "w_de_bfg_spam"],
+      "medium": ["w_de_melee_only", "w_de_pistol_only", "w_de_no_mods"],
+      "hard": ["w_de_chainsaw_only", "w_de_no_weapons", "w_de_one_gun_run"]
+    },
+    "restriction": {
+      "easy": ["r_de_no_flame_belch", "r_de_no_ice_bomb", "r_de_no_dash"],
+      "medium": ["r_de_no_health_packs", "r_de_no_armor", "r_de_ultra_nightmare"],
+      "hard": ["r_de_no_movement", "r_de_blindfolded", "r_de_no_glory_kills"]
+    },
+    "goal": {
+      "easy": ["g_de_finish_act1", "g_de_get_crucible", "g_de_unlock_all_weapons"],
+      "medium": ["g_de_all_secrets", "g_de_mayhem_mode", "g_de_no_damage_boss"],
+      "hard": ["g_de_speedrun_sub_2h", "g_de_no_upgrade_run", "g_de_pacifist_impossible"]
+    }
+  }
+}

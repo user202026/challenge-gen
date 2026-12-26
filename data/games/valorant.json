@@ -1,0 +1,21 @@
+{
+  "id": "valorant",
+  "icon": "🎯",
+  "categories": {
+    "weapon": {
+      "easy": ["w_val_vandal", "w_val_phantom", "w_val_operator"],
+      "medium": ["w_val_classic_only", "w_val_melee_only", "w_val_shorty_only"],
+      "hard": ["w_val_fists_only", "w_val_one_bullet", "w_val_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_val_no_abilities", "r_val_no_armor", "r_val_no_healing"],
+      "medium": ["r_val_solo_queue", "r_val_no_ping", "r_val_one_life"],
+      "hard": ["r_val_no_movement", "r_val_blindfolded", "r_val_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_val_win_round", "g_val_get_ace", "g_val_plant_spike"],
+      "medium": ["g_val_rank_up", "g_val_20_kills", "g_val_damage_5k"],
+      "hard": ["g_val_speedrank_radiant", "g_val_no_deaths_run", "g_val_pacifist_bind"]
+    }
+  }
+}

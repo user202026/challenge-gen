@@ -1,0 +1,21 @@
+{
+  "id": "resident-evil-4",
+  "icon": "🧟",
+  "categories": {
+    "weapon": {
+      "easy": ["w_re4_handcannon", "w_re4_shotgun_only", "w_re4_knife_only"],
+      "medium": ["w_re4_pistol_only", "w_re4_no_guns", "w_re4_grenades_only"],
+      "hard": ["w_re4_fists_only", "w_re4_one_bullet", "w_re4_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_re4_no_healing", "r_re4_no_treasures", "r_re4_no_merchant"],
+      "medium": ["r_re4_professional", "r_re4_no_upgrades", "r_re4_stealth_only"],
+      "hard": ["r_re4_no_running", "r_re4_blindfolded", "r_re4_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_re4_save_ashley", "g_re4_defeat_saddler", "g_re4_get_infinite_rocket"],
+      "medium": ["g_re4_s_rank", "g_re4_all_requests", "g_re4_no_damage_chapter"],
+      "hard": ["g_re4_speedrun_sub_3h", "g_re4_knife_only_run", "g_re4_no_items_run"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "starfield",
+  "icon": "🚀",
+  "categories": {
+    "weapon": {
+      "easy": ["w_sf_laser_rifle", "w_sf_shotgun", "w_sf_sniper"],
+      "medium": ["w_sf_melee_only", "w_sf_no_guns", "w_sf_grav_gun_only"],
+      "hard": ["w_sf_fists_only", "w_sf_one_shot", "w_sf_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_sf_no_ship", "r_sf_no_outposts", "r_sf_no_crafting"],
+      "medium": ["r_sf_very_hard", "r_sf_no_fast_travel", "r_sf_stealth_only"],
+      "hard": ["r_sf_no_movement", "r_sf_blindfolded", "r_sf_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_sf_find_artifact", "g_sf_join_faction", "g_sf_build_ship"],
+      "medium": ["g_sf_100_percent", "g_sf_all_powers", "g_sf_platinum_trophy"],
+      "hard": ["g_sf_speedrun_constellation", "g_sf_no_deaths_run", "g_sf_pacifist_new_atlantis"]
+    }
+  }
+}

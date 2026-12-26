@@ -1,0 +1,21 @@
+{
+  "id": "overwatch-2",
+  "icon": "🦸",
+  "categories": {
+    "weapon": {
+      "easy": ["w_ow_soldier", "w_ow_tracer", "w_ow_widowmaker"],
+      "medium": ["w_ow_melee_only", "w_ow_support_only", "w_ow_tank_only"],
+      "hard": ["w_ow_fists_only", "w_ow_one_clip", "w_ow_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_ow_no_abilities", "r_ow_no_ultimate", "r_ow_no_healing"],
+      "medium": ["r_ow_solo_queue", "r_ow_no_ping", "r_ow_one_life"],
+      "hard": ["r_ow_no_movement", "r_ow_blindfolded", "r_ow_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_ow_win_match", "g_ow_get_potg", "g_ow_capture_point"],
+      "medium": ["g_ow_rank_up", "g_ow_20_elims", "g_ow_damage_10k"],
+      "hard": ["g_ow_speedrank_tm", "g_ow_no_deaths_run", "g_ow_pacifist_kings_row"]
+    }
+  }
+}

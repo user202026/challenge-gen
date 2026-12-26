@@ -1,0 +1,21 @@
+{
+  "id": "persona-5-royal",
+  "icon": "🎭",
+  "categories": {
+    "weapon": {
+      "easy": ["w_p5r_joker_knife", "w_p5r_ann_gun", "w_p5r_ryuji_bat"],
+      "medium": ["w_p5r_melee_only", "w_p5r_no_personas", "w_p5r_guns_only"],
+      "hard": ["w_p5r_fists_only", "w_p5r_one_hit", "w_p5r_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_p5r_no_confidants", "r_p5r_no_fusion", "r_p5r_no_items"],
+      "medium": ["r_p5r_merciless", "r_p5r_no_leveling", "r_p5r_stealth_palace"],
+      "hard": ["r_p5r_no_movement", "r_p5r_blindfolded", "r_p5r_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_p5r_change_heart", "g_p5r_defeat_yaldabaoth", "g_p5r_max_confidant"],
+      "medium": ["g_p5r_100_percent", "g_p5r_all_palaces", "g_p5r_platinum_trophy"],
+      "hard": ["g_p5r_speedrun_maruki", "g_p5r_no_deaths_run", "g_p5r_pacifist_leblanc"]
+    }
+  }
+}
