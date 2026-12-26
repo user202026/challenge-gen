@@ -1,7 +1,7 @@
 const CACHE_NAME = 'challenge-gen-v2';
 const urlsToCache = [
   '/',
-  '/index.html',
+  './index.html',
   '/css/main.css',
   '/js/main.js',
   '/data/games-index.json'
