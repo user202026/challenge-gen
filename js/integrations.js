@@ -28,7 +28,7 @@ function generateOverlayLink() {
         color: customBorderColor, nick: customNick
     });
     // Вместо сложной логики просто пропиши полный путь:
-    const obsUrl = `https://user202026.github.io/challenge-gen/overlay.html?w=${weapon}&r=${restriction}&g=${goal}&diff=${difficulty}`;
+    const obsUrl = `https://user202026.github.io/challenge-gen/overlay.html?${params.toString()}`;
     navigator.clipboard.writeText(url).then(() => showToast('OBS ссылка скопирована!'));
 }
 
