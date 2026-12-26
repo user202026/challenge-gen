@@ -27,7 +27,16 @@ function generateOverlayLink() {
         w: elements.weapon.textContent, r: elements.restriction.textContent, g: elements.goal.textContent,
         color: customBorderColor, nick: customNick
     });
-    const url = `${window.location.origin}/overlay.html?${params}`;
+    // === ИСПРАВЛЕНИЕ ССЫЛКИ ДЛЯ OBS ===
+// Жестко задаем правильный путь для GitHub Pages
+    const obsBaseUrl = 'https://user202026.github.io/challenge-gen';
+    const obsUrl = `${obsBaseUrl}/overlay.html?game=${encodeURIComponent(currentGameId)}&difficulty=${currentDifficulty}`; 
+
+// Открываем окно или копируем ссылку (зависит от твоего кода)
+    window.open(obsUrl, '_blank'); 
+// Или если у тебя копирование в буфер:
+// navigator.clipboard.writeText(obsUrl);
+// ==============================
     navigator.clipboard.writeText(url).then(() => showToast('OBS ссылка скопирована!'));
 }
 
