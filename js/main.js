@@ -156,11 +156,11 @@ async function init() {
     // =========================================================
 
     // Service Worker (временно отключен для отладки)
-    
+    /*
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW error:', err));
     }
-    
+    */
 
   } catch (err) {
     console.error('Fatal init error:', err);
