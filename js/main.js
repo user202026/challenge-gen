@@ -18,13 +18,13 @@ async function loadGameData(lang) {
     console.log(`📥 Загрузка данных для языка: ${lang}...`);
     
     // 1. Переводы
-    const transRes = await fetch(`/data/i18n/${lang}.json`);
-    if (!transRes.ok) throw new Error(`Нет файла /data/i18n/${lang}.json`);
+    const transRes = await fetch(`data/i18n/${lang}.json`);
+    if (!transRes.ok) throw new Error(`data/i18n/${lang}.json`);
     const translations = await transRes.json();
 
     // 2. Индекс игр
-    const indexRes = await fetch('/data/games-index.json');
-    if (!indexRes.ok) throw new Error('Нет файла /data/games-index.json');
+    const indexRes = await fetch('data/games-index.json');
+    if (!indexRes.ok) throw new Error('data/games-index.json');
     const gameFiles = await indexRes.json();
 
     // 3. Сами игры
@@ -156,11 +156,11 @@ async function init() {
     // =========================================================
 
     // Service Worker (временно отключен для отладки)
-    /*
+    
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW error:', err));
     }
-    */
+    
 
   } catch (err) {
     console.error('Fatal init error:', err);
