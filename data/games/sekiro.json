@@ -1,0 +1,21 @@
+{
+  "id": "sekiro",
+  "icon": "⚔️",
+  "categories": {
+    "weapon": {
+      "easy": ["w_sk_kusabimaru", "w_sk_loaded_spear", "w_sk_firecrackers"],
+      "medium": ["w_sk_no_prosthetic", "w_sk_katana_only", "w_sk_deflect_only"],
+      "hard": ["w_sk_no_sword", "w_sk_one_hp", "w_sk_no_healing"]
+    },
+    "restriction": {
+      "easy": ["r_sk_no_resurrection", "r_sk_no_sugar", "r_sk_no_items"],
+      "medium": ["r_sk_no_blocking", "r_sk_no_dodge", "r_sk_stealth_only"],
+      "hard": ["r_sk_no_movement_skills", "r_sk_blindfolded", "r_sk_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_sk_defeat_genichiro", "g_sk_open_ashina_castle", "g_sk_get_mortal_blade"],
+      "medium": ["g_sk_all_endings", "g_sk_demon_bell", "g_sk_no_death_run"],
+      "hard": ["g_sk_speedrun_issin", "g_sk_no_hit_bosses", "g_sk_pacifist_shura"]
+    }
+  }
+}

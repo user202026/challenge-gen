@@ -1,0 +1,21 @@
+{
+  "id": "bloodborne",
+  "icon": "🩸",
+  "categories": {
+    "weapon": {
+      "easy": ["w_bb_saw_cleaver", "w_bb_ludwigs_holy_blade", "w_bb_hunter_blunderbuss"],
+      "medium": ["w_bb_fists_only", "w_bb_no_weapons", "w_bb_trick_weapons_only"],
+      "hard": ["w_bb_torch_only", "w_bb_one_hit_kill", "w_bb_no_transform"]
+    },
+    "restriction": {
+      "easy": ["r_bb_no_blood_vials", "r_bb_no_bullets", "r_bb_no_insight"],
+      "medium": ["r_bb_sl1", "r_bb_no_leveling", "r_bb_no_dodge"],
+      "hard": ["r_bb_no_movement", "r_bb_blindfolded", "r_bb_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_bb_defeat_cleric_beast", "g_bb_reach_byrgenwerth", "g_bb_get_hunter_mark"],
+      "medium": ["g_bb_all_chalice_dungeons", "g_bb_platinum_trophy", "g_bb_no_death_run"],
+      "hard": ["g_bb_speedrun_orphan", "g_bb_no_hit_bosses", "g_bb_pacifist_yharnam"]
+    }
+  }
+}

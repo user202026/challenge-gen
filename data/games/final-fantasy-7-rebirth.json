@@ -1,0 +1,21 @@
+{
+  "id": "final-fantasy-7-rebirth",
+  "icon": "⚔️",
+  "categories": {
+    "weapon": {
+      "easy": ["w_ff7_cloud_sword", "w_ff7_tifa_gloves", "w_ff7_aerith_staff"],
+      "medium": ["w_ff7_melee_only", "w_ff7_no_magic", "w_ff7_summons_only"],
+      "hard": ["w_ff7_fists_only", "w_ff7_one_hit", "w_ff7_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_ff7_no_limit_breaks", "r_ff7_no_items", "r_ff7_no_synergy"],
+      "medium": ["r_ff7_hard_mode", "r_ff7_no_leveling", "r_ff7_stealth_only"],
+      "hard": ["r_ff7_no_movement", "r_ff7_blindfolded", "r_ff7_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_ff7_reach_midgar", "g_ff7_defeat_sephiroth", "g_ff7_collect_chocobos"],
+      "medium": ["g_ff7_100_percent", "g_ff7_all_protorelics", "g_ff7_platinum_trophy"],
+      "hard": ["g_ff7_speedrun_story", "g_ff7_no_deaths_run", "g_ff7_pacifist_grasslands"]
+    }
+  }
+}

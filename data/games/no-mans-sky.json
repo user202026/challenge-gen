@@ -1,0 +1,21 @@
+{
+  "id": "no-mans-sky",
+  "icon": "🌍",
+  "categories": {
+    "weapon": {
+      "easy": ["w_nms_pulse_engine", "w_nms_multi_tool", "w_nms_mining_beam"],
+      "medium": ["w_nms_melee_only", "w_nms_no_guns", "w_nms_scanner_only"],
+      "hard": ["w_nms_fists_only", "w_nms_one_shot", "w_nms_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_nms_no_ship", "r_nms_no_base", "r_nms_no_crafting"],
+      "medium": ["r_nms_survival_mode", "r_nms_no_warp", "r_nms_stealth_only"],
+      "hard": ["r_nms_no_movement", "r_nms_blindfolded", "r_nms_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_nms_reach_center", "g_nms_discover_planet", "g_nms_build_base"],
+      "medium": ["g_nms_max_suit", "g_nms_all_technology", "g_nms_platinum_trophy"],
+      "hard": ["g_nms_speedrun_atlas", "g_nms_no_deaths_run", "g_nms_pacifist_euclid"]
+    }
+  }
+}

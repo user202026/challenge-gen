@@ -1,0 +1,21 @@
+{
+  "id": "cyberpunk-2077",
+  "icon": "🌃",
+  "categories": {
+    "weapon": {
+      "easy": ["w_cp_pistol_only", "w_cp_smgs_only", "w_cp_shotgun_only"],
+      "medium": ["w_cp_melee_only", "w_cp_sniper_only", "w_cp_tech_weapons"],
+      "hard": ["w_cp_no_guns", "w_cp_iconic_only", "w_cp_mantis_blades_only"]
+    },
+    "restriction": {
+      "easy": ["r_cp_no_cyberware", "r_cp_no_hacking", "r_cp_no_vehicles"],
+      "medium": ["r_cp_stealth_only", "r_cp_no_healing_items", "r_cp_street_cred_0"],
+      "hard": ["r_cp_no_quickhacks", "r_cp_one_life", "r_cp_no_scanning"]
+    },
+    "goal": {
+      "easy": ["g_cp_finish_prologue", "g_cp_get_car", "g_cp_reach_lvl_10"],
+      "medium": ["g_cp_all_endings", "g_cp_legendary_cyberware", "g_cp_clear_all_gigs"],
+      "hard": ["g_cp_no_deaths_run", "g_cp_pacifist_run", "g_cp_speedrun_act1"]
+    }
+  }
+}

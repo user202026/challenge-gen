@@ -1,0 +1,21 @@
+{
+  "id": "hades",
+  "icon": "💀",
+  "categories": {
+    "weapon": {
+      "easy": ["w_hd_stygian_blade", "w_hd_heart_striker", "w_hd_exagryph"],
+      "medium": ["w_hd_varatha_only", "w_hd_no_aspects", "w_hd_one_weapon_run"],
+      "hard": ["w_hd_no_weapons", "w_hd_fists_only", "w_hd_random_aspect"]
+    },
+    "restriction": {
+      "easy": ["r_hd_no_boons", "r_hd_no_darkness", "r_hd_no_keepsakes"],
+      "medium": ["r_hd_no_healing", "r_hd_no_upgrades", "r_hd_heat_32"],
+      "hard": ["r_hd_no_movement", "r_hd_blindfolded", "r_hd_permadeath_true"]
+    },
+    "goal": {
+      "easy": ["g_hd_escape_once", "g_hd_unlock_all_weapons", "g_hd_meet_achilles"],
+      "medium": ["g_hd_all_endings", "g_hd_max_heat", "g_hd_no_death_run"],
+      "hard": ["g_hd_speedrun_hades", "g_hd_no_boons_run", "g_hd_pacifist_tartarus"]
+    }
+  }
+}

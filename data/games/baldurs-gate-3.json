@@ -1,0 +1,21 @@
+{
+  "id": "baldurs-gate-3",
+  "icon": "🎲",
+  "categories": {
+    "weapon": {
+      "easy": ["w_bg3_any_plus1", "w_bg3_shield_1h"],
+      "medium": ["w_bg3_only_daggers", "w_bg3_only_clubs", "w_bg3_thrown"],
+      "hard": ["w_bg3_unarmed", "w_bg3_improvised"]
+    },
+    "restriction": {
+      "easy": ["r_bg3_no_multiclass", "r_bg3_one_companion"],
+      "medium": ["r_bg3_one_char", "r_bg3_no_long_rest", "r_bg3_no_trade"],
+      "hard": ["r_bg3_evil_only", "r_bg3_no_save_scum", "r_bg3_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_bg3_prologue", "g_bg3_lvl5"],
+      "medium": ["g_bg3_act1", "g_bg3_act1_bosses"],
+      "hard": ["g_bg3_honour_mode", "g_bg3_all_endings", "g_bg3_no_party_deaths"]
+    }
+  }
+}

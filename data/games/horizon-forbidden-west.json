@@ -1,0 +1,21 @@
+{
+  "id": "horizon-forbidden-west",
+  "icon": "🦖",
+  "categories": {
+    "weapon": {
+      "easy": ["w_hfw_hunter_bow", "w_hfw_sharpshot_bow", "w_hfw_tripcaster"],
+      "medium": ["w_hfw_melee_only", "w_hfw_no_bows", "w_hfw_traps_only"],
+      "hard": ["w_hfw_fists_only", "w_hfw_one_arrow", "w_hfw_no_weapons"]
+    },
+    "restriction": {
+      "easy": ["r_hfw_no_override", "r_hfw_no_focus", "r_hfw_no_crafting"],
+      "medium": ["r_hfw_stealth_only", "r_hfw_no_healing", "r_hfw_ultra_hard"],
+      "hard": ["r_hfw_no_movement", "r_hfw_blindfolded", "r_hfw_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_hfw_reach_forbidden_west", "g_hfw_defeat_tremortusk", "g_hfw_collect_datapoints"],
+      "medium": ["g_hfw_100_percent", "g_hfw_all_machines", "g_hfw_max_level"],
+      "hard": ["g_hfw_speedrun_story", "g_hfw_no_deaths_run", "g_hfw_pacifist_valley"]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "red-dead-2",
+  "icon": "🤠",
+  "categories": {
+    "weapon": {
+      "easy": ["w_rdr2_cattleman", "w_rdr2_schofield", "w_rdr2_bow"],
+      "medium": ["w_rdr2_melee_only", "w_rdr2_throwing_knives", "w_rdr2_no_guns"],
+      "hard": ["w_rdr2_fists_only", "w_rdr2_one_shot", "w_rdr2_hunting_knife_only"]
+    },
+    "restriction": {
+      "easy": ["r_rdr2_no_dead_eye", "r_rdr2_no_horse", "r_rdr2_no_camping"],
+      "medium": ["r_rdr2_honor_max", "r_rdr2_honor_min", "r_rdr2_no_fast_travel"],
+      "hard": ["r_rdr2_no_running", "r_rdr2_blindfolded_riding", "r_rdr2_permadeath"]
+    },
+    "goal": {
+      "easy": ["g_rdr2_first_heist", "g_rdr2_legendary_animal", "g_rdr2_gold_medal"],
+      "medium": ["g_rdr2_100_percent", "g_rdr2_all_challenges", "g_rdr2_perfect_pelt"],
+      "hard": ["g_rdr2_speedrun_epilogue", "g_rdr2_no_deaths_run", "g_rdr2_pacifist_valentine"]
+    }
+  }
+}
