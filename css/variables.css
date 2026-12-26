@@ -1,0 +1,38 @@
+:root[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: rgba(22, 33, 62, 0.85);
+  --text-primary: #eee;
+  --text-secondary: #aaa;
+  --accent: #ffd700;
+  --btn-primary: linear-gradient(135deg, #e94560 0%, #c73652 100%);
+  --btn-secondary: #2a2a4a;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --accent: #d69e2e;
+  --btn-primary: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+  --btn-secondary: #e2e8f0;
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="gamer"] {
+  --bg-primary: #0f0f23;
+  --bg-secondary: #1a1a3e;
+  --bg-card: rgba(26, 26, 62, 0.9);
+  --text-primary: #00ff88;
+  --text-secondary: #00cc6a;
+  --accent: #ff00ff;
+  --btn-primary: linear-gradient(135deg, #ff00ff 0%, #8b00ff 100%);
+  --btn-secondary: #2a2a5a;
+  --border: rgba(0, 255, 136, 0.3);
+  --shadow: rgba(255, 0, 255, 0.3);
+}

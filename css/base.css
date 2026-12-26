@@ -1,0 +1,36 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    linear-gradient(rgba(26, 26, 46, 0.75), rgba(22, 33, 62, 0.85)),
+    url('../background.png') center/cover no-repeat fixed;
+  z-index: -1;
+}
+
+:root[data-theme="light"] .bg-overlay {
+  background: 
+    linear-gradient(rgba(240, 242, 245, 0.7), rgba(255, 255, 255, 0.85)),
+    url('../background-light.png') center/cover no-repeat fixed;
+}
+
+:root[data-theme="gamer"] .bg-overlay {
+  background: 
+    linear-gradient(rgba(15, 15, 35, 0.8), rgba(26, 26, 62, 0.9)),
+    url('../background-gamer.png') center/cover no-repeat fixed;
+}

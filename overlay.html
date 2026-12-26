@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Жестко фиксируем размер окна для браузера OBS -->
+  <meta name="viewport" content="width=360, height=360, initial-scale=1.0">
+  <title>Challenge Overlay</title>
+  <style>
+    /* Сброс стилей */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    /* Фиксируем размеры всего документа */
+    html, body {
+      width: 360px !important;
+      height: 360px !important;
+      overflow: hidden;
+      background: transparent !important; /* Прозрачный фон */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Контейнер карточки на весь экран */
+    .overlay-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center; /* Центрируем по вертикали */
+      justify-content: center; /* Центрируем по горизонтали */
+      padding: 10px;
+    }
+    
+    .overlay-card {
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border: 3px solid #ffd700;
+      border-radius: 16px;
+      padding: 15px;
+      color: white;
+      display: none; /* Скрыто по умолчанию */
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    /* Шапка */
+    .overlay-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 5px;
+    }
+    
+    .overlay-icon { font-size: 1.5rem; line-height: 1; }
+    .overlay-game { 
+      font-size: 1.1rem; 
+      font-weight: 800; 
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      max-width: 140px;
+    }
+    
+    .overlay-diff {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-left: auto; /* Прижимает бейдж вправо */
+    }
+    
+    .diff-easy { background: #2ecc71; color: #fff; }
+    .diff-medium { background: #f39c12; color: #fff; }
+    .diff-hard { background: #e74c3c; color: #fff; }
+    
+    /* Список челленджа */
+    .challenge-list {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .overlay-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    
+    .overlay-label {
+      color: #aaa;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    
+    .overlay-value {
+      color: #ffd700;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    
+    /* Подвал */
+    .overlay-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      font-size: 0.7rem;
+      color: #888;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .overlay-nick {
+      color: #ffd700;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay-wrapper">
+    <div class="overlay-card" id="overlayCard">
+      <div class="overlay-header">
+        <span class="overlay-icon" id="overlayIcon"></span>
+        <span class="overlay-game" id="overlayGame"></span>
+        <span class="overlay-diff" id="overlayDiff"></span>
+      </div>
+      
+      <div class="challenge-list">
+        <div class="overlay-item">
+          <span class="overlay-label">Оружие</span>
+          <span class="overlay-value" id="overlayWeapon"></span>
+        </div>
+        <div class="overlay-item">
+          <span class="overlay-label">Ограничение</span>
+          <span class="overlay-value" id="overlayRestriction"></span>
+        </div>
+        <div class="overlay-item">
+          <span class="overlay-label">Цель</span>
+          <span class="overlay-value" id="overlayGoal"></span>
+        </div>
+      </div>
+
+      <div class="overlay-footer">
+        <span>Game Challenge Generator</span>
+        <span class="overlay-nick" id="overlayNick"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    
+    // Проверяем наличие данных
+    if (params.get('w') && params.get('r') && params.get('g')) {
+      const card = document.getElementById('overlayCard');
+      card.style.display = 'flex'; // Показываем карточку
+      
+      // Цвет рамки (если передан)
+      const borderColor = params.get('color');
+      if (borderColor) card.style.borderColor = borderColor;
+      
+      // Заполнение данными
+      document.getElementById('overlayIcon').textContent = params.get('icon') || '🎮';
+      document.getElementById('overlayGame').textContent = params.get('gameName') || 'Game';
+      
+      const diff = params.get('diff') || 'easy';
+      const diffEl = document.getElementById('overlayDiff');
+      diffEl.textContent = diff === 'easy' ? 'Легко' : diff === 'medium' ? 'Средне' : 'Хардкор';
+      diffEl.className = `overlay-diff diff-${diff}`;
+      
+      document.getElementById('overlayWeapon').textContent = params.get('w');
+      document.getElementById('overlayRestriction').textContent = params.get('r');
+      document.getElementById('overlayGoal').textContent = params.get('g');
+      
+      // Никнейм
+      const nick = params.get('nick');
+      if (nick) {
+        document.getElementById('overlayNick').textContent = `@${nick}`;
+      }
+    }
+  </script>
+</body>
+</html>

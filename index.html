@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Challenge Generator</title>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  
+  <!-- CSS Modules -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffd700">
+  
+  <!-- SEO Meta Tags -->
+  <meta property="og:title" content="Game Challenge Generator">
+  <meta property="og:description" content="Generate unique challenges for Elden Ring, Minecraft and more!">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <div class="bg-overlay"></div>
+  
+  <main class="container">
+    <!-- Переключатель тем и языка -->
+    <div class="header-controls">
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="dark" title="Dark Theme">🌙</button>
+        <button class="theme-btn" data-theme="light" title="Light Theme">☀️</button>
+        <button class="theme-btn" data-theme="gamer" title="Gamer Theme">🎮</button>
+      </div>
+      
+      <!-- Переключатель языка (НОВОЕ) -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    
+    <h1 class="title" data-i18n="title">🎮 Game Challenge Generator</h1>
+    
+    <!-- Статистика генераций -->
+    <div class="stats-bar">
+      <span class="stat-item"><span data-i18n="stat_generated">🎲 Generated:</span> <strong id="totalGenerated">0</strong></span>
+    </div>
+    
+    <!-- Глобальная статистика -->
+    <div class="global-stats">
+      <div class="stat-card">
+        <span class="stat-label" data-i18n="stat_top_game">Top Game</span>
+        <span class="stat-value" id="topGame">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-i18n="stat_top_weapon">Top Weapon</span>
+        <span class="stat-value" id="topWeapon">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label" data-i18n="stat_hardcore">Hardcore</span>
+        <span class="stat-value" id="hardcoreCount">0</span>
+      </div>
+    </div>
+    
+    <!-- Управление -->
+    <div class="controls">
+      <select id="gameSelect" class="game-select">
+        <option value="" data-i18n="select_placeholder">Select a game...</option>
+      </select>
+      
+      <div class="difficulty-selector">
+        <label class="diff-label" data-i18n="diff_label">Difficulty:</label>
+        <div class="diff-buttons">
+          <button class="diff-btn active" data-diff="easy" data-i18n="diff_easy">Easy</button>
+          <button class="diff-btn" data-diff="medium" data-i18n="diff_medium">Medium</button>
+          <button class="diff-btn" data-diff="hard" data-i18n="diff_hard">Hardcore</button>
+        </div>
+      </div>
+      
+      <div class="generate-buttons">
+        <button id="generateBtn" class="btn-generate" data-i18n="btn_generate">🎲 Generate</button>
+        <button id="randomGameBtn" class="btn-random" data-i18n="btn_random">🎯 Random</button>
+        <button id="dailyBtn" class="btn-daily" data-i18n="btn_daily">📅 Daily</button>
+      </div>
+      
+      <!-- Кнопка Конструктора -->
+      <button id="openBuilderBtn" class="btn-builder" data-i18n="btn_builder">🛠️ Custom Challenge</button>
+    </div>
+    
+    <!-- Карточка результата -->
+    <div id="resultCard" class="result hidden">
+      <div class="result-header">
+        <span class="game-icon" id="resIcon"></span>
+        <span class="game-name" id="resGameName"></span>
+        <span class="diff-badge" id="resDiff"></span>
+      </div>
+      <div class="result-item">
+        <span class="label" data-i18n="label_weapon">Weapon:</span>
+        <span class="value" id="resWeapon"></span>
+      </div>
+      <div class="result-item">
+        <span class="label" data-i18n="label_restriction">Restriction:</span>
+        <span class="value" id="resRestriction"></span>
+      </div>
+      <div class="result-item">
+        <span class="label" data-i18n="label_goal">Goal:</span>
+        <span class="value" id="resGoal"></span>
+      </div>
+      <div class="result-footer">
+        <span class="footer-text" data-i18n="footer_text">Game Challenge Generator</span>
+        <span class="user-nick-display hidden" id="userNickDisplay"></span>
+      </div>
+    </div>
+    
+    <!-- Кнопки действий -->
+    <div id="actionButtons" class="action-buttons hidden">
+      <button id="downloadBtn" class="btn-action btn-download" data-i18n="btn_download">📥 Image</button>
+      <button id="overlayBtn" class="btn-action btn-overlay" data-i18n="btn_overlay">🎥 OBS</button>
+      <button id="discordBtn" class="btn-action btn-discord" data-i18n="btn_discord">💬 Discord</button>
+      <button id="twitchBtn" class="btn-action btn-twitch" data-i18n="btn_twitch">📺 Twitch</button>
+      <button id="shareBtn" class="btn-action btn-share" data-i18n="btn_share">📋 Link</button>
+      <button id="videoBtn" class="btn-action btn-video" data-i18n="btn_video">🎬 Video</button>
+      <button id="regenBtn" class="btn-action btn-regen" data-i18n="btn_regen">🔄 Again</button>
+    </div>
+    
+    <!-- История -->
+    <div id="history" class="history hidden">
+      <div class="history-header">
+        <h3 class="history-title" data-i18n="history_title">📜 History</h3>
+        <div class="history-actions">
+          <button id="importBtn" class="btn-import" data-i18n="btn_import">📂 Import</button>
+          <button id="exportHistoryBtn" class="btn-export" data-i18n="btn_export">💾 Export</button>
+        </div>
+      </div>
+      <input type="text" id="historySearch" placeholder="🔍 Search history..." class="history-search" data-i18n-placeholder="search_placeholder">
+      <input type="file" id="importHistory" accept=".json" style="display:none;">
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </main>
+
+  <!-- Модальное окно дуэли -->
+  <div id="duelModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 class="modal-title" data-i18n="duel_title">⚔️ Duel Mode</h2>
+      <p class="modal-desc" data-i18n="duel_desc">Send link to a friend. First to complete wins!</p>
+      <div class="duel-timer" id="duelTimer">00:00:00</div>
+      <div class="duel-link-box">
+        <input type="text" id="duelLink" readonly class="duel-input">
+        <button id="copyDuelLink" class="btn-copy" data-i18n="btn_copy">📋 Copy</button>
+      </div>
+      <div class="duel-rules">
+        <h3 data-i18n="duel_rules_title">Rules:</h3>
+        <ul>
+          <li data-i18n="duel_rule_1">Both players get the same challenge</li>
+          <li data-i18n="duel_rule_2">Timer starts when link is opened</li>
+          <li data-i18n="duel_rule_3">First to finish wins</li>
+          <li data-i18n="duel_rule_4">Honor system applies 😏</li>
+        </ul>
+      </div>
+      <button id="closeDuelModal" class="btn-close" data-i18n="btn_close">Close</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно кастомизации картинки -->
+  <div id="customizeModal" class="modal hidden">
+    <div class="modal-content customize-modal">
+      <h2 class="modal-title" data-i18n="customize_title">🎨 Customize Image</h2>
+      
+      <div class="customize-section">
+        <label class="customize-label" data-i18n="customize_nick">Nickname (on image):</label>
+        <input type="text" id="customNick" class="customize-input" placeholder="Your nick..." data-i18n-placeholder="placeholder_nick">
+      </div>
+      
+      <div class="customize-section">
+        <label class="customize-label" data-i18n="customize_color">Border Color:</label>
+        <div class="color-options">
+          <button class="color-btn active" data-color="#ffd700" style="background:#ffd700;"></button>
+          <button class="color-btn" data-color="#ff00ff" style="background:#ff00ff;"></button>
+          <button class="color-btn" data-color="#00ff88" style="background:#00ff88;"></button>
+          <button class="color-btn" data-color="#3498db" style="background:#3498db;"></button>
+          <button class="color-btn" data-color="#e74c3c" style="background:#e74c3c;"></button>
+          <button class="color-btn" data-color="#ffffff" style="background:#ffffff;"></button>
+        </div>
+      </div>
+      
+      <div class="customize-section">
+        <label class="customize-label" data-i18n="customize_format">Format:</label>
+        <div class="format-options">
+          <button class="format-btn active" data-format="square" data-i18n="format_square">⬛ Square (IG)</button>
+          <button class="format-btn" data-format="wide" data-i18n="format_wide">▬ Wide (TW)</button>
+        </div>
+      </div>
+      
+      <div class="preview-container">
+        <div id="previewCard" class="preview-card square">
+          <div class="preview-header">
+            <span class="preview-icon" id="prevIcon"></span>
+            <span class="preview-game" id="prevGame"></span>
+            <span class="preview-diff" id="prevDiff"></span>
+          </div>
+          <div class="preview-item"><span class="preview-label" data-i18n="label_weapon">Weapon:</span> <span class="preview-value" id="prevWeapon"></span></div>
+          <div class="preview-item"><span class="preview-label" data-i18n="label_restriction">Restriction:</span> <span class="preview-value" id="prevRestriction"></span></div>
+          <div class="preview-item"><span class="preview-label" data-i18n="label_goal">Goal:</span> <span class="preview-value" id="prevGoal"></span></div>
+          <div class="preview-footer">
+            <span class="preview-brand" data-i18n="footer_text">Game Challenge Generator</span>
+            <span class="preview-nick" id="prevNick"></span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-actions">
+        <button id="cancelCustomize" class="btn-close" data-i18n="btn_cancel">Cancel</button>
+        <button id="confirmDownload" class="btn-confirm" data-i18n="btn_download_confirm">📥 Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно Discord Webhook -->
+  <div id="discordModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 class="modal-title" data-i18n="discord_title">💬 Send to Discord</h2>
+      <p class="modal-desc" data-i18n="discord_desc">Direct sending is blocked by browser restrictions.</p>
+      
+      <div class="discord-options">
+        <div class="discord-option">
+          <h3 data-i18n="discord_opt1_title">Option 1: Ready Embed</h3>
+          <p data-i18n="discord_opt1_desc">Copy this code for your bot or curl:</p>
+          <textarea id="discordPayload" class="discord-textarea" readonly></textarea>
+          <button id="copyDiscordPayload" class="btn-action btn-share" style="margin-top:10px; width:100%;" data-i18n="btn_copy_json">📋 Copy JSON</button>
+        </div>
+        
+        <div class="discord-option" style="margin-top: 20px;">
+          <h3 data-i18n="discord_opt2_title">Option 2: Direct Link</h3>
+          <p data-i18n="discord_opt2_desc">Paste your proxy server URL:</p>
+          <input type="text" id="webhookUrlInput" class="customize-input" placeholder="https://discord.com/api/webhooks/..." data-i18n-placeholder="placeholder_webhook">
+          <button id="sendToWebhook" class="btn-action btn-download" style="margin-top:10px; width:100%;" data-i18n="btn_send_webhook">🚀 Send</button>
+        </div>
+      </div>
+      
+      <button id="closeDiscordModal" class="btn-close" style="margin-top: 20px;" data-i18n="btn_close">Close</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно КОНСТРУКТОРА -->
+  <div id="builderModal" class="modal hidden">
+    <div class="modal-content builder-modal">
+      <h2 class="modal-title" data-i18n="builder_title">🛠️ Challenge Builder</h2>
+      
+      <div class="builder-form">
+        <div class="form-group">
+          <label data-i18n="builder_game">Game:</label>
+          <select id="builderGame" class="game-select"></select>
+        </div>
+        
+        <div class="form-group">
+          <label data-i18n="builder_diff">Difficulty:</label>
+          <select id="builderDiff" class="game-select">
+            <option value="easy" data-i18n="diff_easy">Easy</option>
+            <option value="medium" data-i18n="diff_medium">Medium</option>
+            <option value="hard" data-i18n="diff_hard">Hardcore</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="builder_weapon">Weapon (custom):</label>
+          <input type="text" id="builderWeapon" class="customize-input" placeholder="e.g. Only spoon" data-i18n-placeholder="placeholder_weapon_custom">
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="builder_restriction">Restriction (custom):</label>
+          <input type="text" id="builderRestriction" class="customize-input" placeholder="e.g. No jumping" data-i18n-placeholder="placeholder_restriction_custom">
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="builder_goal">Goal (custom):</label>
+          <input type="text" id="builderGoal" class="customize-input" placeholder="e.g. Finish in 1 hour" data-i18n-placeholder="placeholder_goal_custom">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="closeBuilder" class="btn-close" data-i18n="btn_cancel">Cancel</button>
+        <button id="saveBuilder" class="btn-confirm" data-i18n="btn_save">💾 Save & Use</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрытая студия для видео -->
+  <div id="videoStudio" style="position: absolute; left: -9999px; top: 0; width: 1080px; height: 1920px; background: #000; overflow: hidden;"></div>
+
+  <!-- Звуковые эффекты -->
+  <audio id="soundClick" src="sounds/click.mp3" preload="auto"></audio>
+  <audio id="soundGenerate" src="sounds/generate.mp3" preload="auto"></audio>
+  <audio id="soundSuccess" src="sounds/success.mp3" preload="auto"></audio>
+
+  <!-- Библиотеки -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+  <!-- Основной скрипт (Модуль) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

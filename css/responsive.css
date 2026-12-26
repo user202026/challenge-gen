@@ -1,0 +1,22 @@
+@media (max-width: 480px) {
+  .title { font-size: 1.5rem; }
+  .btn-generate, .btn-random, .btn-daily { font-size: 0.95rem; padding: 14px; }
+  .value { font-size: 1.1rem; }
+  .diff-btn { padding: 8px; font-size: 0.85rem; }
+  .generate-buttons { grid-template-columns: 1fr; }
+  .action-buttons { grid-template-columns: repeat(2, 1fr); }
+  .theme-switcher { gap: 8px; }
+  .theme-btn { width: 35px; height: 35px; font-size: 1rem; }
+  .music-btn { width: 45px; height: 45px; font-size: 1.2rem; bottom: 15px; right: 15px; }
+  .history-header { flex-direction: column; gap: 10px; }
+  .btn-import, .btn-export { width: 100%; padding: 10px; }
+  .duel-timer { font-size: 2.2rem; }
+  .duel-link-box { flex-direction: column; }
+  .global-stats { gap: 6px; }
+  .stat-card { min-width: 80px; padding: 8px 10px; }
+  .stat-value { font-size: 0.85rem; }
+  
+  .preview-card.square { width: 250px; height: 250px; }
+  .preview-card.wide { width: 300px; height: 150px; }
+  .modal-content { padding: 20px; }
+}
