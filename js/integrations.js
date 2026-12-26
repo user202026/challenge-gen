@@ -27,7 +27,12 @@ function generateOverlayLink() {
         w: elements.weapon.textContent, r: elements.restriction.textContent, g: elements.goal.textContent,
         color: customBorderColor, nick: customNick
     });
-    const url = `https://user202026.github.io/challenge-gen/overlay.html?...`;
+    // Этот код автоматически определит правильную папку проекта
+    const baseUrl = window.location.pathname.includes('/challenge-gen/') 
+        ? window.location.origin + '/challenge-gen' 
+        : window.location.origin;
+    
+    const url = `${baseUrl}/overlay.html?...`; // ...твои параметры
     navigator.clipboard.writeText(url).then(() => showToast('OBS ссылка скопирована!'));
 }
 
