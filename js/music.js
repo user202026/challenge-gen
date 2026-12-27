@@ -6,7 +6,7 @@ bgMusic.volume = 0.3;
 let isMusicPlaying = false;
 
 const tracks = [
-  { name: 'Chill Vibes', src: 'music/chill.mp3' },
+  { name: 'Chill 1', src: 'music/chill.mp3' },
   { name: 'Chill 2', src: 'music/chill2.mp3' },
   { name: 'Chill 3', src: 'music/chill3.mp3' },
 ];
