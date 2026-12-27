@@ -6,4 +6,5 @@
 - ⚠️ Некоторые игры пока имеют челленджи только для одной сложности (Easy/Medium/Hard) и некоторые всё ещё не до переведены до конца / ⚠️ Some games still have challenges only for one difficulty level (Easy/Medium/Hard), and some are still not fully translated.
 
 **Планируется:** Постепенное дополнение уникальных челленджей для всех уровней сложности. / **Planned:** Gradual addition of unique challenges for all difficulty levels.
+
 Вклад приветствуется! 🤝 / Contributions welcome! 🤝
